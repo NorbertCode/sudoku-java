@@ -30,7 +30,42 @@ public class Board {
         return board;
     }
 
-    public boolean generateBoard() {
+    public void setBoard(Cell[][] newBoard) {
+        for (int i = 0; i < SIZE; i++) {
+            for (int j = 0; j < SIZE; j++) {
+                board[i][j] = newBoard[i][j];
+            }
+        }
+    }
+
+    public void solve() {
+        solver(true, 0);
+    }
+
+    public int countSolutions() {
+        return solver(false, 0);
+    }
+
+    public void hideNumbers(int amount) {
+        for (int i = 0; i < amount; i++) {
+            Cell randomCell = getCell(random.nextInt(SIZE), random.nextInt(SIZE));
+            int previousValue = randomCell.getValue();
+
+            randomCell.removeValue();
+
+            if (countSolutions() != 1) {
+                randomCell.setValue(previousValue); // Revert the change if it causes multiple solutions
+                i--;
+            }
+        }
+    }
+
+    // Both solves and counts solutions depending on the arguments, quite ugly but avoids code duplication
+    private int solver(boolean applyFirstSolution, int previousSolutions) {
+        if (previousSolutions > 1) {
+            return previousSolutions; // You only need to know if there's more than one solution
+        }
+
         for (int i = 0; i < SIZE; i++) {
             for (int j = 0; j < SIZE; j++) {
                 Cell cell = getCell(i, j);
@@ -47,22 +82,17 @@ public class Board {
 
                     cell.setValue(value);
 
-                    if (generateBoard()) {
-                        return true;
+                    previousSolutions = solver(applyFirstSolution, previousSolutions);
+                    if (applyFirstSolution && previousSolutions > 0) {
+                        return previousSolutions; // A solution was found
                     }
 
                     cell.removeValue();
                 }
-                return false;
+                return previousSolutions; // No solution found here
             }
         }
-        return true;
-    }
-
-    public void hideNumbers(int amount) {
-        for (int i = 0; i < amount; i++) {
-            getCell(random.nextInt(SIZE), random.nextInt(SIZE)).removeValue();
-        }
+        return previousSolutions + 1; // A solution was found
     }
 
     private Cell[] getCellsInRow(int row) {
