@@ -1,15 +1,12 @@
 public class Cell {
     private int value;
+    private boolean modifiable = false;
 
     public static final int MIN_VALUE = 1;
     public static final int MAX_VALUE = 9;
 
     public Cell() {
         removeValue();
-    }
-
-    public Cell(int value) {
-        setValue(value);
     }
 
     public int getValue() {
@@ -31,5 +28,13 @@ public class Cell {
 
     public void removeValue() {
         this.value = -1;
+    }
+
+    public boolean isModifiable() {
+        return modifiable;
+    }
+
+    public void setModifiable(boolean modifiable) {
+        this.modifiable = modifiable;
     }
 }
