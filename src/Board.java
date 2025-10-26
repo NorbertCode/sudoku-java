@@ -4,7 +4,7 @@ public class Board {
     private final Cell[][] board;
     private final Random random = new Random();
 
-    private static final int SIZE = 9;
+    public static final int SIZE = 9;
 
     public Board() {
         board = new Cell[SIZE][SIZE];
