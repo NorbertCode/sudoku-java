@@ -52,12 +52,25 @@ public class Board {
             int previousValue = randomCell.getValue();
 
             randomCell.removeValue();
+            randomCell.setModifiable(true);
 
             if (countSolutions() != 1) {
                 randomCell.setValue(previousValue); // Revert the change if it causes multiple solutions
+                randomCell.setModifiable(false);
                 i--;
             }
         }
+    }
+
+    public boolean isSolved() {
+        for (int i = 0; i < SIZE; i++) {
+            for (int j = 0; j < SIZE; j++) {
+                if (!getCell(i, j).hasValue() || !isCellCorrect(i, j)) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     // Both solves and counts solutions depending on the arguments, quite ugly but avoids code duplication
@@ -128,6 +141,20 @@ public class Board {
         boolean appearsInRow = Arrays.stream(getCellsInRow(row)).anyMatch(cell -> cell.getValue() == valueToPlace);
         boolean appearsInColumn = Arrays.stream(getCellsInColumn(column)).anyMatch(cell -> cell.getValue() == valueToPlace);
         boolean appearsInBlock = Arrays.stream(getCellsInBlock(row, column)).anyMatch(cell -> cell.getValue() == valueToPlace);
+
+        return !(appearsInRow || appearsInColumn || appearsInBlock);
+    }
+
+    private boolean isCellCorrect(int row, int column) {
+        Cell checkedCell = getCell(row, column);
+
+        if (!checkedCell.hasValue()) {
+            return false;
+        }
+
+        boolean appearsInRow = Arrays.stream(getCellsInRow(row)).filter(cell -> cell.getValue() == checkedCell.getValue()).count() > 1;
+        boolean appearsInColumn = Arrays.stream(getCellsInColumn(column)).filter(cell -> cell.getValue() == checkedCell.getValue()).count() > 1;
+        boolean appearsInBlock = Arrays.stream(getCellsInBlock(row, column)).filter(cell -> cell.getValue() == checkedCell.getValue()).count() > 1;
 
         return !(appearsInRow || appearsInColumn || appearsInBlock);
     }
