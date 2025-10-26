@@ -2,7 +2,7 @@ public class Cell {
     private boolean hasValue;
     private int value;
 
-    public static final int MIN_VALUE = 0;
+    public static final int MIN_VALUE = 1;
     public static final int MAX_VALUE = 9;
 
     public Cell() {
@@ -32,6 +32,11 @@ public class Cell {
     }
 
     public void removeValue() {
+        this.value = 0;
+        hideValue();
+    }
+
+    public void hideValue() {
         this.hasValue = false;
     }
 }
