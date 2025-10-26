@@ -1,5 +1,4 @@
 public class Cell {
-    private boolean hasValue;
     private int value;
 
     public static final int MIN_VALUE = 1;
@@ -24,19 +23,13 @@ public class Cell {
             value = MAX_VALUE;
 
         this.value = value;
-        this.hasValue = true;
     }
 
     public boolean hasValue() {
-        return hasValue;
+        return this.value != -1;
     }
 
     public void removeValue() {
-        this.value = 0;
-        hideValue();
-    }
-
-    public void hideValue() {
-        this.hasValue = false;
+        this.value = -1;
     }
 }
